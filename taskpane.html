@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <title>Sign-off Roulette</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" type="text/javascript"></script>
+  <script src="signoffs.js" type="text/javascript"></script>
+  <script src="picker.js" type="text/javascript"></script>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #242424; margin: 0; padding: 14px; }
+    h1 { font-size: 17px; margin: 0 0 4px; }
+    h2 { font-size: 14px; margin: 20px 0 6px; }
+    p { margin: 4px 0 8px; line-height: 1.4; }
+    .muted { color: #616161; }
+    .paste {
+      border: 1px dashed #8a8a8a; border-radius: 6px; min-height: 70px; max-height: 220px;
+      overflow: auto; padding: 8px; background: #fafafa; outline: none;
+    }
+    .paste:focus { border-color: #0f6cbd; background: #fff; }
+    .paste:empty:before { content: attr(data-placeholder); color: #8a8a8a; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    button {
+      font: inherit; padding: 6px 12px; border-radius: 4px; border: 1px solid #d1d1d1;
+      background: #fff; cursor: pointer;
+    }
+    button.primary { background: #0f6cbd; border-color: #0f6cbd; color: #fff; }
+    button:hover { filter: brightness(0.96); }
+    #status { margin-top: 10px; min-height: 18px; font-weight: 600; }
+    #status.ok { color: #107c10; }
+    #status.err { color: #c50f1f; }
+    .season { display: inline-block; padding: 2px 8px; border-radius: 10px; background: #ebf3fc; color: #0f6cbd; font-weight: 600; }
+    ul { padding-left: 18px; margin: 6px 0; }
+    li { margin: 2px 0; }
+  </style>
+</head>
+<body>
+  <h1>Sign-off Roulette</h1>
+  <p class="muted">A random sign-off above your signature, on every new email, reply and forward.</p>
+
+  <h2>Reroll this email</h2>
+  <p>Don't like the one you got? Swap it for another.</p>
+  <div class="row"><button id="reroll" class="primary">Reroll sign-off</button></div>
+
+  <h2>Your signatures</h2>
+  <p>On the company signature page, click <b>Copy Nigel's Signature</b>, then click in the box and press Ctrl+V.
+     Do the same with the reply/forward version from the alt page.</p>
+
+  <p><b>New emails</b> (feldmanruel.com/email-signatures)</p>
+  <div id="sigNew" class="paste" contenteditable="true" data-placeholder="Paste your full signature here"></div>
+
+  <p style="margin-top:12px"><b>Replies and forwards</b> (feldmanruel.com/email-signatures-alt)</p>
+  <div id="sigReply" class="paste" contenteditable="true" data-placeholder="Paste your reply signature here (optional, the new-email one is used if blank)"></div>
+
+  <div class="row">
+    <button id="save" class="primary">Save signatures</button>
+    <button id="clear">Clear both</button>
+  </div>
+  <div id="status"></div>
+
+  <h2>Today's lineup <span id="seasonName" class="season"></span></h2>
+  <p class="muted">Edit signoffs.js in your GitHub repo to change these.</p>
+  <ul id="lineup"></ul>
+
+  <script>
+    (function () {
+      var MAX_CHARS = 14000; // keeps both signatures within Outlook's add-in storage limit
+
+      function $(id) { return document.getElementById(id); }
+
+      function setStatus(text, kind) {
+        var el = $("status");
+        el.textContent = text;
+        el.className = kind || "";
+      }
+
+      // Keep the pasted HTML as-is, minus anything that could run code.
+      function clean(html) {
+        var box = document.createElement("div");
+        box.innerHTML = html;
+        box.querySelectorAll("script, style, meta, link, title").forEach(function (n) { n.remove(); });
+        box.querySelectorAll("*").forEach(function (el) {
+          Array.prototype.slice.call(el.attributes).forEach(function (a) {
+            if (/^on/i.test(a.name)) el.removeAttribute(a.name);
+            if ((a.name === "href" || a.name === "src") && /^\s*javascript:/i.test(a.value)) el.removeAttribute(a.name);
+          });
+        });
+        return box.innerHTML.trim();
+      }
+
+      function hasContent(el) {
+        return el.innerText.trim().length > 0 || el.querySelector("img");
+      }
+
+      function renderLineup() {
+        var now = new Date();
+        var season = SignoffPicker.activeSeason(SIGNOFF_CONFIG, now);
+        $("seasonName").textContent = season ? season.name : "Everyday";
+        var lines = season ? (season.classic || []).concat(season.whimsical || []) : SIGNOFF_CONFIG.everyday;
+        var list = $("lineup");
+        list.innerHTML = "";
+        lines.forEach(function (line) {
+          var li = document.createElement("li");
+          li.textContent = SignoffPicker.fillTokens(line, now);
+          list.appendChild(li);
+        });
+      }
+
+      function reroll() {
+        var settings = Office.context.roamingSettings;
+        var item = Office.context.mailbox.item;
+        if (!item || !item.getComposeTypeAsync) {
+          setStatus("Open a new email or reply first, then reroll.", "err");
+          return;
+        }
+        var sigNew = settings.get("sigNew");
+        var sigReply = settings.get("sigReply");
+        if (!sigNew && !sigReply) {
+          setStatus("Paste and save your signature first.", "err");
+          return;
+        }
+        item.getComposeTypeAsync(function (r) {
+          var type = r.status === Office.AsyncResultStatus.Succeeded && r.value ? r.value.composeType : "newMail";
+          var isReply = type === "reply" || type === "forward";
+          var sig = isReply ? (sigReply || sigNew) : (sigNew || sigReply);
+          var signoff = SignoffPicker.pick(SIGNOFF_CONFIG, new Date(), settings.get("lastSignoff"));
+          item.body.setSignatureAsync(SignoffPicker.buildHtml(signoff, sig), { coercionType: Office.CoercionType.Html }, function (res) {
+            if (res.status === Office.AsyncResultStatus.Succeeded) {
+              settings.set("lastSignoff", signoff);
+              settings.saveAsync(function () {});
+              setStatus("Now using: " + signoff, "ok");
+            } else {
+              setStatus("Couldn't update this email: " + res.error.message, "err");
+            }
+          });
+        });
+      }
+
+      function save() {
+        var newHtml = hasContent($("sigNew")) ? clean($("sigNew").innerHTML) : "";
+        var replyHtml = hasContent($("sigReply")) ? clean($("sigReply").innerHTML) : "";
+        if (!newHtml && !replyHtml) {
+          setStatus("Paste at least one signature first.", "err");
+          return;
+        }
+        if (newHtml.length > MAX_CHARS || replyHtml.length > MAX_CHARS) {
+          setStatus("That signature is unusually large. Try copying it again with the website's copy button.", "err");
+          return;
+        }
+        var settings = Office.context.roamingSettings;
+        if (newHtml) settings.set("sigNew", newHtml); else settings.remove("sigNew");
+        if (replyHtml) settings.set("sigReply", replyHtml); else settings.remove("sigReply");
+        settings.saveAsync(function (r) {
+          if (r.status === Office.AsyncResultStatus.Succeeded) {
+            setStatus("Saved. Your next email will get a random sign-off.", "ok");
+          } else {
+            setStatus("Save failed: " + r.error.message, "err");
+          }
+        });
+      }
+
+      function clearAll() {
+        $("sigNew").innerHTML = "";
+        $("sigReply").innerHTML = "";
+        var settings = Office.context.roamingSettings;
+        settings.remove("sigNew");
+        settings.remove("sigReply");
+        settings.saveAsync(function () {
+          setStatus("Cleared. Outlook's own signature will be used until you paste again.", "ok");
+        });
+      }
+
+      Office.onReady(function () {
+        var settings = Office.context.roamingSettings;
+        $("sigNew").innerHTML = settings.get("sigNew") || "";
+        $("sigReply").innerHTML = settings.get("sigReply") || "";
+        $("save").onclick = save;
+        $("clear").onclick = clearAll;
+        $("reroll").onclick = reroll;
+        renderLineup();
+      });
+    })();
+  </script>
+</body>
+</html>
