@@ -59,9 +59,11 @@ var SignoffPicker = (function () {
       .replace(/"/g, "&quot;");
   }
 
-  // The sign-off line, a blank line, then the company signature exactly as pasted.
+  // A blank line (so your typing doesn't run into it), the sign-off line,
+  // another blank line, then the company signature exactly as pasted.
   function buildHtml(signoff, signatureHtml) {
     var line =
+      '<div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt;"><br></div>' +
       '<div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: #000000;">' +
       escapeHtml(signoff) +
       "</div>" +

@@ -21,11 +21,11 @@ Your signature isn't stored in this repo. It's saved inside your own mailbox, so
 1. On GitHub, create a new public repository named exactly `signoff-roulette`. GitHub Pages needs a public repo on a free account.
 2. Click "uploading an existing file" and drag in everything from this folder, including the `assets` folder. Commit.
 3. Go to the repo's Settings, then Pages. Under "Build and deployment", set Source to "Deploy from a branch", Branch to `main`, and the folder to `/ (root)`. Save.
-4. Wait about a minute, then open `https://YOUR-GITHUB-USERNAME.github.io/signoff-roulette/taskpane.html` in a browser. If a page titled "Sign-off Roulette" loads (it will look half-empty outside Outlook, which is fine), hosting works.
+4. Wait about a minute, then open `https://Renkay5503.github.io/signoff-roulette/taskpane.html` in a browser. If a page titled "Sign-off Roulette" loads (it will look half-empty outside Outlook, which is fine), hosting works.
 
 ### 2. Point the manifest at your site
 1. Open `manifest.xml` in Notepad.
-2. Press Ctrl+H, find `YOUR-GITHUB-USERNAME`, replace it with your GitHub username, click Replace All, and save.
+2. Press Ctrl+H, find `Renkay5503`, replace it with your GitHub username, click Replace All, and save.
 
 ### 3. Install it in Outlook
 1. In a browser, go to https://aka.ms/olksideload. Outlook on the web opens, and after a few seconds the "Add-Ins for Outlook" window appears.

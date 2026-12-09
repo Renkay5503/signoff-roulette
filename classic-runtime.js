@@ -33,12 +33,17 @@ var SIGNOFF_CONFIG = {
         "Cheers to {newYear},"
       ],
       whimsical: [
-        "Auld lang regards,",
-        "Confetti-ly yours,",
-        "New year, same inbox. Best,",
-        "Resolving to reply faster in {newYear},",
-        "See you on the other side of the ball drop,",
-        "Out with the old, in with the new. Cheers,"
+        "Per my last email of the year,",
+        "See you next year (Monday),",
+        "Rolling into {newYear} on a technicality,",
+        "Out with the old, in with the uncertain,",
+        "Resolving nothing, regretting less,",
+        "The calendar turned but the ticket remains open,",
+        "The ball has dropped and so have my expectations,",
+        "Like Janus, facing both directions at once,",
+        "Closing the books on this year, emotionally,",
+        "New year, same password requirements,",
+        "Writing the wrong year on everything until March,"
       ]
     },
     {
@@ -56,18 +61,23 @@ var SIGNOFF_CONFIG = {
         "Merry and bright regards,"
       ],
       whimsical: [
-        "Fa-la-la-la-later,",
-        "Yule be hearing from me,",
-        "Elf-fectively yours,",
-        "Tinsel-ly yours,",
-        "Sleigh it forward,",
-        "Snow-kidding, thank you,",
-        "Have a holly jolly rest of your day,",
-        "Sending cocoa-flavored regards,",
-        "May your inbox be lighter than Santa's sleigh,",
-        "Wishing you zero work orders and plenty of cookies,",
-        "Best wishes from the North Pole branch office,",
-        "Running on cocoa and spreadsheets,"
+        "The naughty list has been finalized,",
+        "On the nice list, pending appeal,",
+        "The Secret Santa draw was rigged,",
+        "Regifting this email,",
+        "Silent night, loud inbox,",
+        "Out of office in spirit,",
+        "Last one out turns off the tree,",
+        "With a festive sweater and a heavy heart,",
+        "The cookie tin contains sewing supplies,",
+        "Dreaming of a white Christmas, settling for a gray one,",
+        "Approaching the holidays at terminal velocity,",
+        "Do not perceive me until January,",
+        "The elf on the shelf saw that,",
+        "Coal is a renewable resource,",
+        "The partridge has left the pear tree,",
+        "Following yonder star, allegedly,",
+        "Chestnuts roasting on an open server,"
       ]
     }
   ],
@@ -140,9 +150,11 @@ var SignoffPicker = (function () {
       .replace(/"/g, "&quot;");
   }
 
-  // The sign-off line, a blank line, then the company signature exactly as pasted.
+  // A blank line (so your typing doesn't run into it), the sign-off line,
+  // another blank line, then the company signature exactly as pasted.
   function buildHtml(signoff, signatureHtml) {
     var line =
+      '<div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt;"><br></div>' +
       '<div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: #000000;">' +
       escapeHtml(signoff) +
       "</div>" +

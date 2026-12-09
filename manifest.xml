@@ -1,24 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Sign-off Roulette manifest.
-  Before installing: replace YOUR-GITHUB-USERNAME (it appears several times) with your GitHub username.
-  In Notepad: Ctrl+H, Find "YOUR-GITHUB-USERNAME", Replace with your username, Replace All, Save.
--->
+<!-- Sign-off Roulette manifest (configured for Renkay5503). -->
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
   xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="MailApp">
   <Id>7D4B3A54-8972-4B9B-99C0-8CE62EF65FEE</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.0.0.1</Version>
   <ProviderName>Nigel Koch</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Sign-off Roulette"/>
   <Description DefaultValue="Adds a random seasonal sign-off above your signature on every new email, reply and forward."/>
-  <IconUrl DefaultValue="https://YOUR-GITHUB-USERNAME.github.io/signoff-roulette/assets/icon-64.png"/>
-  <HighResolutionIconUrl DefaultValue="https://YOUR-GITHUB-USERNAME.github.io/signoff-roulette/assets/icon-128.png"/>
-  <SupportUrl DefaultValue="https://github.com/YOUR-GITHUB-USERNAME/signoff-roulette"/>
+  <IconUrl DefaultValue="https://Renkay5503.github.io/signoff-roulette/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://Renkay5503.github.io/signoff-roulette/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://github.com/Renkay5503/signoff-roulette"/>
   <AppDomains>
-    <AppDomain>https://YOUR-GITHUB-USERNAME.github.io</AppDomain>
+    <AppDomain>https://Renkay5503.github.io</AppDomain>
   </AppDomains>
   <Hosts>
     <Host Name="Mailbox"/>
@@ -31,7 +27,7 @@
   <FormSettings>
     <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://YOUR-GITHUB-USERNAME.github.io/signoff-roulette/taskpane.html"/>
+        <SourceLocation DefaultValue="https://Renkay5503.github.io/signoff-roulette/taskpane.html"/>
         <RequestedHeight>250</RequestedHeight>
       </DesktopSettings>
     </Form>
@@ -91,14 +87,14 @@
       </Hosts>
       <Resources>
         <bt:Images>
-          <bt:Image id="Icon.16x16" DefaultValue="https://YOUR-GITHUB-USERNAME.github.io/signoff-roulette/assets/icon-16.png"/>
-          <bt:Image id="Icon.32x32" DefaultValue="https://YOUR-GITHUB-USERNAME.github.io/signoff-roulette/assets/icon-32.png"/>
-          <bt:Image id="Icon.80x80" DefaultValue="https://YOUR-GITHUB-USERNAME.github.io/signoff-roulette/assets/icon-80.png"/>
+          <bt:Image id="Icon.16x16" DefaultValue="https://Renkay5503.github.io/signoff-roulette/assets/icon-16.png"/>
+          <bt:Image id="Icon.32x32" DefaultValue="https://Renkay5503.github.io/signoff-roulette/assets/icon-32.png"/>
+          <bt:Image id="Icon.80x80" DefaultValue="https://Renkay5503.github.io/signoff-roulette/assets/icon-80.png"/>
         </bt:Images>
         <bt:Urls>
-          <bt:Url id="residTaskpaneUrl" DefaultValue="https://YOUR-GITHUB-USERNAME.github.io/signoff-roulette/taskpane.html"/>
-          <bt:Url id="residRuntimeHtml" DefaultValue="https://YOUR-GITHUB-USERNAME.github.io/signoff-roulette/commands.html"/>
-          <bt:Url id="residRuntimeJs" DefaultValue="https://YOUR-GITHUB-USERNAME.github.io/signoff-roulette/classic-runtime.js"/>
+          <bt:Url id="residTaskpaneUrl" DefaultValue="https://Renkay5503.github.io/signoff-roulette/taskpane.html"/>
+          <bt:Url id="residRuntimeHtml" DefaultValue="https://Renkay5503.github.io/signoff-roulette/commands.html"/>
+          <bt:Url id="residRuntimeJs" DefaultValue="https://Renkay5503.github.io/signoff-roulette/classic-runtime.js"/>
         </bt:Urls>
         <bt:ShortStrings>
           <bt:String id="residGroupLabel" DefaultValue="Sign-off Roulette"/>
