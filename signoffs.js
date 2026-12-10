@@ -44,7 +44,9 @@ var SIGNOFF_CONFIG = {
         "Closing the books on this year, emotionally,",
         "New year, same password requirements,",
         "Writing the wrong year on everything until March,",
-        "Q1 me will handle it,"
+        "Q1 me will handle it,",
+        "Same me, new fiscal year,",
+        "My resolution is under review,"
       ]
     },
     {
@@ -79,7 +81,15 @@ var SIGNOFF_CONFIG = {
         "The partridge has left the pear tree,",
         "Following yonder star, allegedly,",
         "Chestnuts roasting on an open server,",
-        "The tree is up, morale is TBD,"
+        "The tree is up, morale is TBD,",
+        "Santa has been looped in,",
+        "The North Pole has been cc'd,",
+        "Joy to the world, effective immediately,",
+        "The reindeer have requested a raise,",
+        "12 days of Christmas, 3 days of PTO,",
+        "Visions of sugarplums and spreadsheets,",
+        "Snowed in, metaphorically,",
+        "Deck the halls, not the common areas,"
       ]
     }
   ],
