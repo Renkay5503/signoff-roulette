@@ -43,7 +43,8 @@ var SIGNOFF_CONFIG = {
         "Like Janus, facing both directions at once,",
         "Closing the books on this year, emotionally,",
         "New year, same password requirements,",
-        "Writing the wrong year on everything until March,"
+        "Writing the wrong year on everything until March,",
+        "Q1 me will handle it,"
       ]
     },
     {
@@ -77,7 +78,8 @@ var SIGNOFF_CONFIG = {
         "Coal is a renewable resource,",
         "The partridge has left the pear tree,",
         "Following yonder star, allegedly,",
-        "Chestnuts roasting on an open server,"
+        "Chestnuts roasting on an open server,",
+        "The tree is up, morale is TBD,"
       ]
     }
   ],
